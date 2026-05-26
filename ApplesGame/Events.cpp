@@ -22,8 +22,10 @@ namespace ApplesGame
 					--game.numApples; // а здесь уменьшаем количество яблок, которое отрисовывается
 				}
 				IncreaseScoreCounter(game);
-				game.player.speed += game.player.acceleration;
-
+				if (game.gameMode.variableSpeed)
+				{
+					game.player.speed += game.player.acceleration;
+				}
 			}
 		}
 	}
