@@ -17,7 +17,9 @@ namespace ApplesGame
 
 	struct Game
 	{
-		int numApples = NUM_APPLES;
+		int numApplesMin = NUM_APPLES_MIN;
+		int numApplesMax = NUM_APPLES_MAX;
+		int numApples;
 
 		Player player;
 		Apple *apples;

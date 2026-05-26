@@ -2,9 +2,15 @@
 #include <string>
 #include <SFML/Graphics.hpp>
 #include "Math.h"
+#include "Game.h"
 
 namespace ApplesGame
 {
+	void GenerateRandomNumApples(Game& game)
+	{
+		game.numApples = std::rand() % (game.numApplesMin - game.numApplesMax + 1);
+	}
+
 	Position2D GetRandomGameObjectPositionInScreen(float screenWidth, float screenHeight, std::string object, float objectSize)
 	{
 		Position2D result;

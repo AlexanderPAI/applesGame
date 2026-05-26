@@ -3,6 +3,7 @@
 #include "Game.h"
 #include "Events.h"
 #include "UI.h"
+#include "Math.h"
 
 namespace ApplesGame
 {
@@ -23,10 +24,13 @@ namespace ApplesGame
 		game.appleEatSound.setBuffer(game.appleEatSoundBuffer);
 		game.deathSoundBuffer.loadFromFile(RESOURCES_PATH + "\\Sounds\\Death.wav");
 		game.deathSound.setBuffer(game.deathSoundBuffer);
+		
 
+		// Game Modes
 		//game.gameMode.moreApples = true;
-		game.gameMode.variableSpeed = true;
+		//game.gameMode.variableSpeed = true;
 
+		GenerateRandomNumApples(game);
 		InitUI(game);
 		InitPlayer(game.player, game);
 		InitApples(game);
