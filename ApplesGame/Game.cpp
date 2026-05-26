@@ -77,10 +77,10 @@ namespace ApplesGame
 	{
 		// Logic of drawing frame
 
-		window.draw(game.uiLabel);
-
 		RenderPlayer(game.player, window);
 		RenderApples(game, window);
 		RenderStones(game, window);
+
+		window.draw(game.uiLabel);
 	}
 }
