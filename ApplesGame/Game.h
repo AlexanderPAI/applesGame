@@ -9,10 +9,18 @@
 
 namespace ApplesGame
 {
+	struct GameMode
+	{
+		bool moreApples = false;
+		bool variableSpeed = false;
+	};
+
 	struct Game
 	{
+		int numApples;
+
 		Player player;
-		Apple apples[NUM_APPLES];
+		Apple *apples;
 		Stone stones[NUM_STONES];
 
 		// Global game data
@@ -21,6 +29,8 @@ namespace ApplesGame
 		float pauseTime = 5.f;
 		float pauseTimeLeft = 0.f;
 		int numEatenApples = 0;
+
+		GameMode gameMode;
 
 		// UI
 		sf::Font font;

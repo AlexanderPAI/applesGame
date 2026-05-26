@@ -7,7 +7,7 @@ namespace ApplesGame
 {
 	void IsEventEatApple(Game& game)
 	{
-		for (int i = 0; i < NUM_APPLES; ++i)
+		for (int i = 0; i < game.numApples; ++i)
 		{
 			if (IsCircleCollide(game.player.position, { PLAYER_SIZE, PLAYER_SIZE }, game.apples[i].position, { APPLE_SIZE, APPLE_SIZE }))
 			{

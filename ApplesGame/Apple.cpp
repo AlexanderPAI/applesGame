@@ -17,7 +17,11 @@ namespace ApplesGame
 
 	void InitApples(Game& game)
 	{
-		for (int i = 0; i < NUM_APPLES; ++i)
+		if (game.gameMode.moreApples) {
+			game.numApples = 50;
+		}
+		game.apples = new Apple[game.numApples];
+		for (int i = 0; i < game.numApples; ++i)
 		{
 			InitApple(game.apples[i], SCREEN_WIDTH, SCREEN_HEIGHT, game);
 		}
@@ -31,7 +35,7 @@ namespace ApplesGame
 
 	void RenderApples(Game& game, sf::RenderWindow& window)
 	{
-		for (int i = 0; i < NUM_APPLES; ++i)
+		for (int i = 0; i < game.numApples; ++i)
 		{
 			RenderApple(game.apples[i], window);
 		}

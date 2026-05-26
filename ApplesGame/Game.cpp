@@ -24,6 +24,9 @@ namespace ApplesGame
 		game.deathSoundBuffer.loadFromFile(RESOURCES_PATH + "\\Sounds\\Death.wav");
 		game.deathSound.setBuffer(game.deathSoundBuffer);
 
+		game.gameMode.moreApples = true;
+		game.gameMode.variableSpeed = true;
+
 		InitUI(game);
 		InitPlayer(game.player, game);
 		InitApples(game);
@@ -69,6 +72,7 @@ namespace ApplesGame
 	{
 		game.isPaused = true;
 		game.pauseTimeLeft = game.pauseTime;
+		delete[] game.apples;
 
 		initGame(game);
 	}
