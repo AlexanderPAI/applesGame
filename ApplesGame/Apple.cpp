@@ -8,7 +8,7 @@ namespace ApplesGame
 {
 	void InitApple(Apple& apple, float screenWidth, float screenHeigth, Game& game)
 	{
-		apple.position = GetRandomGameObjectPositionInScreen(screenWidth, screenWidth, "apple", apple.size);
+		apple.position = GetRandomGameObjectPositionInScreen(screenWidth, screenHeigth, "apple", apple.size);
 		apple.sprite.setTexture(game.appleTexture);
 
 		SetSpriteSize(apple.sprite, APPLE_SIZE, APPLE_SIZE);

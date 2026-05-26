@@ -11,9 +11,7 @@ namespace ApplesGame
 		player.position = { SCREEN_WIDTH / 2.f, SCREEN_HEIGHT / 2.f };
 		player.speed = INITIAL_SPEED;
 		player.direction = PlayerDirection::Right;
-		if (game.gameMode.variableSpeed) {
-			game.player.acceleration = ACCELERATION;
-		}
+		game.player.acceleration = ACCELERATION;
 
 		player.sprite.setRotation(0.f);
 		player.sprite.setTexture(game.playerTexture);
