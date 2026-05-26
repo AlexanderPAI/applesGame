@@ -17,7 +17,7 @@ namespace ApplesGame
 
 	struct Game
 	{
-		int numApples;
+		int numApples = NUM_APPLES;
 
 		Player player;
 		Apple *apples;

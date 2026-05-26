@@ -24,7 +24,7 @@ namespace ApplesGame
 		game.deathSoundBuffer.loadFromFile(RESOURCES_PATH + "\\Sounds\\Death.wav");
 		game.deathSound.setBuffer(game.deathSoundBuffer);
 
-		game.gameMode.moreApples = true;
+		//game.gameMode.moreApples = true;
 		game.gameMode.variableSpeed = true;
 
 		InitUI(game);

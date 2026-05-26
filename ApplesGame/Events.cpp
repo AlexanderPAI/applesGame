@@ -14,7 +14,7 @@ namespace ApplesGame
 				game.appleEatSound.play();
 				InitApple(game.apples[i], SCREEN_WIDTH, SCREEN_HEIGHT, game);
 				IncreaseScoreCounter(game);
-				game.player.speed += ACCELERATION;
+				game.player.speed += game.player.acceleration;
 
 			}
 		}

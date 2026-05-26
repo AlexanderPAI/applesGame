@@ -16,7 +16,8 @@ namespace ApplesGame
 	struct Player
 	{
 		Position2D position;
-		float speed = INITIAL_SPEED;
+		float speed;
+		float acceleration = 0.f;
 		PlayerDirection direction = PlayerDirection::Right;
 		sf::Sprite sprite;
 	};
