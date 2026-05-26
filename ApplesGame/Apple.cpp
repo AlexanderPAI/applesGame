@@ -17,9 +17,6 @@ namespace ApplesGame
 
 	void InitApples(Game& game)
 	{
-		if (game.gameMode.moreApples) {
-			game.numApples = 50;
-		}
 		game.apples = new Apple[game.numApples];
 		for (int i = 0; i < game.numApples; ++i)
 		{
