@@ -27,7 +27,7 @@ namespace ApplesGame
 		
 
 		// Game Modes
-		//game.gameMode.moreApples = true;
+		//game.gameMode.endlessGame = true;
 		//game.gameMode.variableSpeed = true;
 
 		GenerateRandomNumApples(game);
@@ -74,10 +74,9 @@ namespace ApplesGame
 
 	void restartGame(Game& game)
 	{
+		delete[] game.apples;
 		game.isPaused = true;
 		game.pauseTimeLeft = game.pauseTime;
-		delete[] game.apples;
-
 		initGame(game);
 	}
 

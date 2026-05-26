@@ -11,7 +11,7 @@ namespace ApplesGame
 {
 	struct GameMode
 	{
-		bool moreApples = false;
+		bool endlessGame = false;
 		bool variableSpeed = false;
 	};
 
@@ -22,7 +22,7 @@ namespace ApplesGame
 		int numApples;
 
 		Player player;
-		Apple *apples;
+		Apple* apples = nullptr;
 		Stone stones[NUM_STONES];
 
 		// Global game data
