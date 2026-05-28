@@ -28,10 +28,6 @@ namespace ApplesGame
 		game.deathSoundBuffer.loadFromFile(RESOURCES_PATH + "\\Sounds\\Death.wav");
 		game.deathSound.setBuffer(game.deathSoundBuffer);
 		
-		 
-		// Game Modes
-		//game.gameMode.endlessGame = true;
-		//game.gameMode.variableSpeed = true;
 		UI ui;
 		game.ui = ui;
 

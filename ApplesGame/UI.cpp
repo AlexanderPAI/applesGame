@@ -67,17 +67,17 @@ namespace ApplesGame
 
 	void UpdateModeLabel(Game& game)
 	{
-		if (game.gameMode.endlessGame) {
-			game.controlOneText.setString("Endless game: ON");
+		if (game.gameModeBitMask & (1 << 0)) {
+			game.controlOneText.setString("NUMPAD. Endless game: ON");
 		}
 		else {
-			game.controlOneText.setString("Endless game: OFF");
+			game.controlOneText.setString("NUMPAD. Endless game: OFF");
 		}
-		if (game.gameMode.variableSpeed) {
-			game.controlTwoText.setString("Acceleration when eating an apple: ON");
+		if (game.gameModeBitMask & (1 << 1)) {
+			game.controlTwoText.setString("NUMPAD. Acceleration when eating an apple: ON");
 		}
 		else {
-			game.controlTwoText.setString("Acceleration when eating an apple: OFF");
+			game.controlTwoText.setString("NUMPAD. Acceleration when eating an apple: OFF");
 		}
 	}
 }

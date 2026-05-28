@@ -10,12 +10,6 @@
 
 namespace ApplesGame
 {
-	struct GameMode
-	{
-		bool endlessGame = false;
-		bool variableSpeed = false;
-	};
-
 	struct Game
 	{
 		int numApplesMin = NUM_APPLES_MIN;
@@ -33,11 +27,12 @@ namespace ApplesGame
 		float pauseTimeLeft = 5.f;
 		int numEatenApples = 0;
 
-		GameMode gameMode;
+		uint8_t gameModeBitMask = 0b00;
+
+		//GameMode gameMode;
 
 		// UI
 		UI ui;
-		//sf::Text gameOver;
 		sf::Text controlOneText;
 		sf::Text controlTwoText;
 

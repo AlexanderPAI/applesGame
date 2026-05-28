@@ -42,11 +42,11 @@ int main()
 			if (event.type == sf::Event::KeyPressed) {
 				if (event.key.code == sf::Keyboard::Numpad1)
 				{
-					game.gameMode.endlessGame = !game.gameMode.endlessGame;
+					game.gameModeBitMask ^= (1 << 0);
 				}
 				if (event.key.code == sf::Keyboard::Numpad2)
 				{
-					game.gameMode.variableSpeed = !game.gameMode.variableSpeed;
+					game.gameModeBitMask ^= (1 << 1);
 				}
 			}
 		}

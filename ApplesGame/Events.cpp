@@ -12,7 +12,7 @@ namespace ApplesGame
 			if (IsCircleCollide(game.player.position, { PLAYER_SIZE, PLAYER_SIZE }, game.apples[i].position, { APPLE_SIZE, APPLE_SIZE }))
 			{
 				game.appleEatSound.play();
-				if (game.gameMode.endlessGame)
+				if (game.gameModeBitMask & (1 << 0))
 				{
 					InitApple(game.apples[i], SCREEN_WIDTH, SCREEN_HEIGHT, game);
 				}
@@ -22,7 +22,7 @@ namespace ApplesGame
 					--game.numApples; // а здесь уменьшаем количество яблок, которое отрисовывается
 				}
 				IncreaseScoreCounter(game);
-				if (game.gameMode.variableSpeed)
+				if (game.gameModeBitMask & (1 << 1))
 				{
 					game.player.speed += game.player.acceleration;
 				}
