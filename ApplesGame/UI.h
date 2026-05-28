@@ -6,7 +6,8 @@ namespace ApplesGame
 	struct UI{
 		sf::Font font;
 		sf::Text label;
-		sf::Sprite control;
+		sf::Sprite control1;
+		sf::Sprite control2;
 	};
 
 	sf::Font InitFont();
@@ -17,4 +18,5 @@ namespace ApplesGame
 	struct Game;
 
 	void IncreaseScoreCounter(Game& game);
+	void UpdateModeLabel(Game& game);
 }

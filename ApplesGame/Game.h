@@ -37,9 +37,9 @@ namespace ApplesGame
 
 		// UI
 		UI ui;
-		sf::Font font;
-		sf::Text uiLabel;
-		sf::Text gameOver;
+		//sf::Text gameOver;
+		sf::Text controlOneText;
+		sf::Text controlTwoText;
 
 		// Resources
 		sf::Texture playerTexture;

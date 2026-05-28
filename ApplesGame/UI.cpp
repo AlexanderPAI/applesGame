@@ -28,6 +28,25 @@ namespace ApplesGame
 		game.numEatenApples = 0;
 		game.ui.font = InitFont();
 		game.ui.label = InitLabel(game.ui.font);
+		if (game.isPaused) {
+			game.ui.control1.setTexture(game.keyOneTexture);
+			game.ui.control1.setPosition(20, SCREEN_HEIGHT - 80);
+			game.ui.control1.scale(sf::Vector2f(0.5f, 0.5f));
+
+			game.controlOneText.setFont(game.ui.font);
+			game.controlOneText.setFillColor(sf::Color::White);
+			game.controlOneText.setPosition(50, SCREEN_HEIGHT - 80);
+			game.controlOneText.setCharacterSize(14);
+
+			game.ui.control2.setTexture(game.keyTwoTexture);
+			game.ui.control2.setPosition(20, SCREEN_HEIGHT - 50);
+			game.ui.control2.scale(sf::Vector2f(0.5f, 0.5f));
+
+			game.controlTwoText.setFont(game.ui.font);
+			game.controlTwoText.setFillColor(sf::Color::White);
+			game.controlTwoText.setPosition(50, SCREEN_HEIGHT - 50);
+			game.controlTwoText.setCharacterSize(14);
+		}
 	}
 
 	void ShowGameOverLabel(Game& game)
@@ -44,5 +63,21 @@ namespace ApplesGame
 	{
 		++game.numEatenApples;
 		game.ui.label.setString("Scores: " + std::to_string(game.numEatenApples));
+	}
+
+	void UpdateModeLabel(Game& game)
+	{
+		if (game.gameMode.endlessGame) {
+			game.controlOneText.setString("Endless game: ON");
+		}
+		else {
+			game.controlOneText.setString("Endless game: OFF");
+		}
+		if (game.gameMode.variableSpeed) {
+			game.controlTwoText.setString("Acceleration when eating an apple: ON");
+		}
+		else {
+			game.controlTwoText.setString("Acceleration when eating an apple: OFF");
+		}
 	}
 }

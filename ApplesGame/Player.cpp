@@ -51,6 +51,8 @@ namespace ApplesGame
 		}
 	}
 
+
+
 	void MovingPlayer(Player& player, float deltaTime)
 	{
 		switch (player.direction)

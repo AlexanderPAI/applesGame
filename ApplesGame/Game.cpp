@@ -63,6 +63,7 @@ namespace ApplesGame
 		}
 		else
 		{
+			UpdateModeLabel(game);
 			game.pauseTimeLeft -= deltaTime;
 			if (game.pauseTimeLeft <= 0.f)
 			{
@@ -94,5 +95,12 @@ namespace ApplesGame
 		RenderStones(game, window);
 
 		window.draw(game.ui.label);
+		if (game.isPaused) {
+			window.draw(game.ui.control1);
+			window.draw(game.controlOneText);
+			window.draw(game.ui.control2);
+			window.draw(game.controlTwoText);
+			
+		}
 	}
 }

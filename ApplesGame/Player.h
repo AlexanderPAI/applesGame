@@ -29,5 +29,7 @@ namespace ApplesGame
 	void InitPlayer(Player& player, Game& game);
 	void RenderPlayer(Player& player, sf::RenderWindow& window);
 	void IsKeyPressedToRotatePlayer(Player& player);
+
+	void IsKeyPressedAccelerationMode(Game& game);
 	void MovingPlayer(Player& player, float deltaTime);
 }
