@@ -6,6 +6,7 @@
 #include "Math.h"
 #include "Player.h"
 #include "Stone.h"
+#include "UI.h"
 
 namespace ApplesGame
 {
@@ -35,6 +36,7 @@ namespace ApplesGame
 		GameMode gameMode;
 
 		// UI
+		UI ui;
 		sf::Font font;
 		sf::Text uiLabel;
 		sf::Text gameOver;
@@ -43,6 +45,8 @@ namespace ApplesGame
 		sf::Texture playerTexture;
 		sf::Texture appleTexture;
 		sf::Texture stoneTexture;
+		sf::Texture keyOneTexture;
+		sf::Texture keyTwoTexture;
 
 		// Sounds
 		sf::SoundBuffer appleEatSoundBuffer;

@@ -26,15 +26,15 @@ namespace ApplesGame
 	void InitUI(Game& game)
 	{
 		game.numEatenApples = 0;
-		game.font = InitFont();
-		game.uiLabel = InitLabel(game.font);
+		game.ui.font = InitFont();
+		game.ui.label = InitLabel(game.ui.font);
 	}
 
 	void ShowGameOverLabel(Game& game)
 	{
-		game.uiLabel.setString("GAME OVER");
-		game.uiLabel.setFillColor(sf::Color::Red);
-		game.uiLabel.setCharacterSize(50);
+		game.ui.label.setString("GAME OVER");
+		game.ui.label.setFillColor(sf::Color::Red);
+		game.ui.label.setCharacterSize(50);
 
 	}
 
@@ -43,6 +43,6 @@ namespace ApplesGame
 	void IncreaseScoreCounter(Game& game)
 	{
 		++game.numEatenApples;
-		game.uiLabel.setString("Scores: " + std::to_string(game.numEatenApples));
+		game.ui.label.setString("Scores: " + std::to_string(game.numEatenApples));
 	}
 }

@@ -3,6 +3,12 @@
 
 namespace ApplesGame
 {
+	struct UI{
+		sf::Font font;
+		sf::Text label;
+		sf::Sprite control;
+	};
+
 	sf::Font InitFont();
 	sf::Text InitLabel(sf::Font& font);
 	void InitUI(Game& game);

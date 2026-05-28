@@ -19,6 +19,8 @@ namespace ApplesGame
 		assert(game.playerTexture.loadFromFile(RESOURCES_PATH + "\\Textures\\Player.png"));
 		assert(game.appleTexture.loadFromFile(RESOURCES_PATH + "\\Textures\\pixel_apple.png"));
 		assert(game.stoneTexture.loadFromFile(RESOURCES_PATH + "\\Textures\\Rock.png"));
+		assert(game.keyOneTexture.loadFromFile(RESOURCES_PATH + "\\Textures\\key_one.png"));
+		assert(game.keyTwoTexture.loadFromFile(RESOURCES_PATH + "\\Textures\\key_two.png"));
 
 		// buffer has lifetime
 		game.appleEatSoundBuffer.loadFromFile(RESOURCES_PATH + "\\Sounds\\AppleEat.wav");   
@@ -26,10 +28,12 @@ namespace ApplesGame
 		game.deathSoundBuffer.loadFromFile(RESOURCES_PATH + "\\Sounds\\Death.wav");
 		game.deathSound.setBuffer(game.deathSoundBuffer);
 		
-
+		 
 		// Game Modes
 		//game.gameMode.endlessGame = true;
 		//game.gameMode.variableSpeed = true;
+		UI ui;
+		game.ui = ui;
 
 		GenerateRandomNumApples(game);
 		InitUI(game);
@@ -89,6 +93,6 @@ namespace ApplesGame
 		RenderApples(game, window);
 		RenderStones(game, window);
 
-		window.draw(game.uiLabel);
+		window.draw(game.ui.label);
 	}
 }
