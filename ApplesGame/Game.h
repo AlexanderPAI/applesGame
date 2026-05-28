@@ -29,7 +29,7 @@ namespace ApplesGame
 		bool isGameOver = false;
 		bool isPaused = false;
 		float pauseTime = 5.f;
-		float pauseTimeLeft = 0.f;
+		float pauseTimeLeft = 5.f;
 		int numEatenApples = 0;
 
 		GameMode gameMode;

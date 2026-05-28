@@ -11,6 +11,7 @@ namespace ApplesGame
 	{
 		// GAME INITIALIZATION
 		// Init game data
+		game.isPaused = true;
 		game.isGameOver = false;
 		game.pauseTime = 5.f;
 		game.numEatenApples = 0;
