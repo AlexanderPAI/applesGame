@@ -2,9 +2,15 @@
 #include <string>
 #include <SFML/Graphics.hpp>
 #include "Math.h"
+#include "Game.h"
 
 namespace ApplesGame
 {
+	void GenerateRandomNumApples(Game& game)
+	{
+		game.numApples = game.numApplesMin + std::rand() % (game.numApplesMax - game.numApplesMin + 1);
+	}
+
 	Position2D GetRandomGameObjectPositionInScreen(float screenWidth, float screenHeight, std::string object, float objectSize)
 	{
 		Position2D result;
@@ -40,7 +46,7 @@ namespace ApplesGame
 	void SetSpriteSize(sf::Sprite& sprite, float desiredWidth, float desiredHeight)
 	{
 		sf::FloatRect spriteRect = sprite.getLocalBounds();
-		sf::Vector2f scale = { desiredHeight / spriteRect.width, desiredHeight / spriteRect.height };
+		sf::Vector2f scale = { desiredWidth / spriteRect.width, desiredHeight / spriteRect.height };
 		sprite.setScale(scale);
 	}
 

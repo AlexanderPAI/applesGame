@@ -3,6 +3,7 @@
 #include "Game.h"
 #include "Events.h"
 #include "UI.h"
+#include "Math.h"
 
 namespace ApplesGame
 {
@@ -10,6 +11,7 @@ namespace ApplesGame
 	{
 		// GAME INITIALIZATION
 		// Init game data
+		game.isPaused = true;
 		game.isGameOver = false;
 		game.pauseTime = 5.f;
 		game.numEatenApples = 0;
@@ -17,13 +19,19 @@ namespace ApplesGame
 		assert(game.playerTexture.loadFromFile(RESOURCES_PATH + "\\Textures\\Player.png"));
 		assert(game.appleTexture.loadFromFile(RESOURCES_PATH + "\\Textures\\pixel_apple.png"));
 		assert(game.stoneTexture.loadFromFile(RESOURCES_PATH + "\\Textures\\Rock.png"));
+		assert(game.keyOneTexture.loadFromFile(RESOURCES_PATH + "\\Textures\\key_one.png"));
+		assert(game.keyTwoTexture.loadFromFile(RESOURCES_PATH + "\\Textures\\key_two.png"));
 
 		// buffer has lifetime
 		game.appleEatSoundBuffer.loadFromFile(RESOURCES_PATH + "\\Sounds\\AppleEat.wav");   
 		game.appleEatSound.setBuffer(game.appleEatSoundBuffer);
 		game.deathSoundBuffer.loadFromFile(RESOURCES_PATH + "\\Sounds\\Death.wav");
 		game.deathSound.setBuffer(game.deathSoundBuffer);
+		
+		UI ui;
+		game.ui = ui;
 
+		GenerateRandomNumApples(game);
 		InitUI(game);
 		InitPlayer(game.player, game);
 		InitApples(game);
@@ -51,6 +59,7 @@ namespace ApplesGame
 		}
 		else
 		{
+			UpdateModeLabel(game);
 			game.pauseTimeLeft -= deltaTime;
 			if (game.pauseTimeLeft <= 0.f)
 			{
@@ -67,9 +76,9 @@ namespace ApplesGame
 
 	void restartGame(Game& game)
 	{
+		delete[] game.apples;
 		game.isPaused = true;
 		game.pauseTimeLeft = game.pauseTime;
-
 		initGame(game);
 	}
 
@@ -77,10 +86,17 @@ namespace ApplesGame
 	{
 		// Logic of drawing frame
 
-		window.draw(game.uiLabel);
-
 		RenderPlayer(game.player, window);
 		RenderApples(game, window);
 		RenderStones(game, window);
+
+		window.draw(game.ui.label);
+		if (game.isPaused) {
+			window.draw(game.ui.control1);
+			window.draw(game.controlOneText);
+			window.draw(game.ui.control2);
+			window.draw(game.controlTwoText);
+			
+		}
 	}
 }

@@ -37,6 +37,18 @@ int main()
 		{
 			if (event.type == sf::Event::Closed)
 				window.close();
+
+			// по-хорошему, сюда нужно перенести обработку нажатия всех клавиш
+			if (event.type == sf::Event::KeyPressed) {
+				if (event.key.code == sf::Keyboard::Numpad1)
+				{
+					game.gameModeBitMask ^= (1 << 0);
+				}
+				if (event.key.code == sf::Keyboard::Numpad2)
+				{
+					game.gameModeBitMask ^= (1 << 1);
+				}
+			}
 		}
 
 		// Update game state
@@ -52,3 +64,16 @@ int main()
 	deinitializeGame(game);
 	return 0;
 }
+
+//void IsKeyPressedEndlessMode(Game& game)
+//{
+//	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Numpad1)) {
+//		game.gameMode.endlessGame = !game.gameMode.endlessGame;
+//	}
+//}
+//void IsKeyPressedAccelerationMode(Game& game)
+//{
+//	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Numpad2)) {
+//		game.gameMode.variableSpeed = !game.gameMode.variableSpeed;
+//	}
+//}

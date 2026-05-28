@@ -8,7 +8,7 @@ namespace ApplesGame
 {
 	void InitApple(Apple& apple, float screenWidth, float screenHeigth, Game& game)
 	{
-		apple.position = GetRandomGameObjectPositionInScreen(screenWidth, screenWidth, "apple", apple.size);
+		apple.position = GetRandomGameObjectPositionInScreen(screenWidth, screenHeigth, "apple", apple.size);
 		apple.sprite.setTexture(game.appleTexture);
 
 		SetSpriteSize(apple.sprite, APPLE_SIZE, APPLE_SIZE);
@@ -17,7 +17,8 @@ namespace ApplesGame
 
 	void InitApples(Game& game)
 	{
-		for (int i = 0; i < NUM_APPLES; ++i)
+		game.apples = new Apple[game.numApples];
+		for (int i = 0; i < game.numApples; ++i)
 		{
 			InitApple(game.apples[i], SCREEN_WIDTH, SCREEN_HEIGHT, game);
 		}
@@ -31,7 +32,7 @@ namespace ApplesGame
 
 	void RenderApples(Game& game, sf::RenderWindow& window)
 	{
-		for (int i = 0; i < NUM_APPLES; ++i)
+		for (int i = 0; i < game.numApples; ++i)
 		{
 			RenderApple(game.apples[i], window);
 		}

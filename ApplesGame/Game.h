@@ -6,31 +6,42 @@
 #include "Math.h"
 #include "Player.h"
 #include "Stone.h"
+#include "UI.h"
 
 namespace ApplesGame
 {
 	struct Game
 	{
+		int numApplesMin = NUM_APPLES_MIN;
+		int numApplesMax = NUM_APPLES_MAX;
+		int numApples;
+
 		Player player;
-		Apple apples[NUM_APPLES];
+		Apple* apples = nullptr;
 		Stone stones[NUM_STONES];
 
 		// Global game data
 		bool isGameOver = false;
 		bool isPaused = false;
 		float pauseTime = 5.f;
-		float pauseTimeLeft = 0.f;
+		float pauseTimeLeft = 5.f;
 		int numEatenApples = 0;
 
+		uint8_t gameModeBitMask = 0b00;
+
+		//GameMode gameMode;
+
 		// UI
-		sf::Font font;
-		sf::Text uiLabel;
-		sf::Text gameOver;
+		UI ui;
+		sf::Text controlOneText;
+		sf::Text controlTwoText;
 
 		// Resources
 		sf::Texture playerTexture;
 		sf::Texture appleTexture;
 		sf::Texture stoneTexture;
+		sf::Texture keyOneTexture;
+		sf::Texture keyTwoTexture;
 
 		// Sounds
 		sf::SoundBuffer appleEatSoundBuffer;

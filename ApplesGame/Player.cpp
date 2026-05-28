@@ -11,6 +11,7 @@ namespace ApplesGame
 		player.position = { SCREEN_WIDTH / 2.f, SCREEN_HEIGHT / 2.f };
 		player.speed = INITIAL_SPEED;
 		player.direction = PlayerDirection::Right;
+		game.player.acceleration = ACCELERATION;
 
 		player.sprite.setRotation(0.f);
 		player.sprite.setTexture(game.playerTexture);
@@ -30,25 +31,31 @@ namespace ApplesGame
 		if (sf::Keyboard::isKeyPressed(sf::Keyboard::Right))
 		{
 			player.direction = PlayerDirection::Right;
+			SetSpriteSize(player.sprite, PLAYER_SIZE, PLAYER_SIZE);
 			player.sprite.setRotation(0.f);
 		}
 		else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Up))
 		{
 			player.direction = PlayerDirection::Up;
+			SetSpriteSize(player.sprite, PLAYER_SIZE, PLAYER_SIZE);
 			player.sprite.setRotation(-90.f);
 
 		}
 		else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Left))
 		{
 			player.direction = PlayerDirection::Left;
-			player.sprite.setRotation(180.f);
+			SetSpriteSize(player.sprite, -PLAYER_SIZE, PLAYER_SIZE);
+			player.sprite.setRotation(0.f);
 		}
 		else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Down))
 		{
 			player.direction = PlayerDirection::Down;
+			SetSpriteSize(player.sprite, PLAYER_SIZE, PLAYER_SIZE);
 			player.sprite.setRotation(90.f);
 		}
 	}
+
+
 
 	void MovingPlayer(Player& player, float deltaTime)
 	{

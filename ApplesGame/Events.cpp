@@ -7,15 +7,25 @@ namespace ApplesGame
 {
 	void IsEventEatApple(Game& game)
 	{
-		for (int i = 0; i < NUM_APPLES; ++i)
+		for (int i = 0; i < game.numApples; ++i)
 		{
 			if (IsCircleCollide(game.player.position, { PLAYER_SIZE, PLAYER_SIZE }, game.apples[i].position, { APPLE_SIZE, APPLE_SIZE }))
 			{
 				game.appleEatSound.play();
-				InitApple(game.apples[i], SCREEN_WIDTH, SCREEN_HEIGHT, game);
+				if (game.gameModeBitMask & (1 << 0))
+				{
+					InitApple(game.apples[i], SCREEN_WIDTH, SCREEN_HEIGHT, game);
+				}
+				else
+				{
+					game.apples[i] = game.apples[game.numApples - 1]; // в памяти хранится ссылка на первый элемент массива - так мы достаем ссылку на последний элемент массива - съеденное яблоко перезаписывается последним в массиве
+					--game.numApples; // а здесь уменьшаем количество яблок, которое отрисовывается
+				}
 				IncreaseScoreCounter(game);
-				game.player.speed += ACCELERATION;
-
+				if (game.gameModeBitMask & (1 << 1))
+				{
+					game.player.speed += game.player.acceleration;
+				}
 			}
 		}
 	}
