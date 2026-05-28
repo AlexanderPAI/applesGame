@@ -46,7 +46,7 @@ namespace ApplesGame
 	void SetSpriteSize(sf::Sprite& sprite, float desiredWidth, float desiredHeight)
 	{
 		sf::FloatRect spriteRect = sprite.getLocalBounds();
-		sf::Vector2f scale = { desiredHeight / spriteRect.width, desiredHeight / spriteRect.height };
+		sf::Vector2f scale = { desiredWidth / spriteRect.width, desiredHeight / spriteRect.height };
 		sprite.setScale(scale);
 	}
 
